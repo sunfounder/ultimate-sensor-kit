@@ -12,9 +12,9 @@
 
 // Template ID, Device Name and Auth Token are provided by the Blynk Cloud
 // See the Device Info tab, or Template settings
-#define BLYNK_TEMPLATE_ID   "TMPLxxxxxx"
+#define BLYNK_TEMPLATE_ID   "TMPL2Ms3WVki8"
 #define BLYNK_TEMPLATE_NAME "Ultimate Sensor Kit"
-#define BLYNK_AUTH_TOKEN    "YourAuthToken"
+#define BLYNK_AUTH_TOKEN "lHSd4Q5pXP7YKUovVfPZYZqC0UHVORY6"
 
 //Set debug prints on Serial Monitor
 #define BLYNK_PRINT Serial
@@ -23,8 +23,8 @@
 #include <BlynkSimpleShieldEsp8266.h>  // Library for Blynk
 
 // Your WiFi credentials.
-char ssid[] = "your_ssid";
-char pass[] = "your_password";  // Set password to "" for open networks.
+char ssid[] = "MakerStarsHall";
+char pass[] = "sunfounder";
 
 // Software Serial on Uno
 // ==== ESPC2-01 (ESP32-C2): use hardware serial D0/D1 ====
@@ -82,7 +82,7 @@ void setup() {
 
   // Configure timer events
   // Two timers: one reports the soil every 10 s, the other checks the pump every 35 s.
-  timer.setInterval(35000L, autoWaterTimer);
+  timer.setInterval(10000L, updateDataTimer);  timer.setInterval(35000L, autoWaterTimer);
 }
 
 void loop() {

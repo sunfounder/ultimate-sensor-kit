@@ -14,7 +14,7 @@
 // They are exactly the same in every project of this kit.
 #define BLYNK_TEMPLATE_ID   "TMPLxxxxxx"
 #define BLYNK_TEMPLATE_NAME "Ultimate Sensor Kit"
-#define BLYNK_AUTH_TOKEN "lHSd4Q5pXP7YKUovVfPZYZqC0UHVORY6"
+#define BLYNK_AUTH_TOKEN    "YourAuthToken"
 
 #define BLYNK_PRINT Serial   // show Blynk's own log on the Serial Monitor
 
@@ -22,8 +22,8 @@
 #include <BlynkSimpleShieldEsp8266.h>  // Blynk on top of them
 
 // Your Wi-Fi network. Use "" as the password for an open network.
-char ssid[] = "MakerStarsHall";
-char pass[] = "sunfounder";
+char ssid[] = "your_ssid";
+char pass[] = "your_password";
 
 // The module works as a modem: the sketch talks to it over a serial port.
 // On the R4 that is Serial1 (D0/D1), a real hardware port - no bit errors at 115200.

@@ -1,80 +1,98 @@
 /*************************************************************
-  WARNING!
-    It's very tricky to get it working. Please read this article:
-    http://help.blynk.cc/hardware-and-libraries/arduino/esp8266-with-at-firmware
+   Blynk quick start for the ESPC2-01 module (ESP32-C2).
 
+   Fill in the three lines below and your Wi-Fi name/password,
+   upload, open the Serial Monitor at 115200 and press RESET.
  *************************************************************/
 
-// Template ID, Device Name and Auth Token are provided by the Blynk.Cloud
-// See the Device Info tab, or Template settings
-#define BLYNK_TEMPLATE_ID   "TMPLxxxxxx"   // optional: connecting only needs the token
+// From the Blynk device page: Device Info -> the three lines
+#define BLYNK_TEMPLATE_ID   "TMPLxxxxxx"
 #define BLYNK_TEMPLATE_NAME "Ultimate Sensor Kit"
 #define BLYNK_AUTH_TOKEN    "YourAuthToken"
 
-
-// Comment this out to disable prints and save space
 #define BLYNK_PRINT Serial
-
 
 #include <ESP8266_Lib.h>
 #include <BlynkSimpleShieldEsp8266.h>
 
 char auth[] = BLYNK_AUTH_TOKEN;
 
-// Your WiFi credentials.
-// Set password to "" for open networks.
+// Your own Wi-Fi. 2.4 GHz only - the ESPC2-01 cannot see 5 GHz networks.
 char ssid[] = "your_ssid";
 char pass[] = "your_password";
 
-// Hardware Serial on Mega, Leonardo, Micro...
-// #define EspSerial Serial1
-
-// or Software Serial on Uno, Nano...
-// ==== ESPC2-01 (ESP32-C2): use hardware serial D0/D1 ====
-#define EspSerial Serial1
-
-// Your ESP8266 baud rate:
+#define EspSerial Serial1       // module on D0/D1
 #define ESP8266_BAUD 115200
 
 ESP8266 wifi(&EspSerial);
 
-// ---- ESPC2-01 power-up: wait for the module to boot, then turn echo off ----
+void setup() {
+  Serial.begin(115200);
+  delay(1500);                  // R4 Minima: wait for the USB port to attach
+  Serial.println();
+  Serial.println("=== ESPC2-01 Blynk quick start ===");
+
+  EspSerial.begin(ESP8266_BAUD);
+  delay(100);
+
+  // 1) is the module answering at all?
+  Serial.print("module test: ");
+  String r = at("AT", 2000);
+  if (r.indexOf("OK") < 0) {
+    Serial.println("NO REPLY - check the 4 wires, the 9V battery and that IO9 floats");
+    Serial.println("Upload 00-Blynk_check.ino to see the raw module replies.");
+    return;
+  }
+  Serial.println("OK");
+
+  // 2) module booted? wait for "ready" and switch echo off
+  espModuleInit();
+
+  // 3) placeholders left in the sketch?
+  if (String(ssid) == "your_ssid" || String(auth) == "YourAuthToken") {
+    Serial.println();
+    Serial.println("[!] ssid / password / auth token are still the placeholders.");
+    Serial.println("    Edit them, upload again.");
+    return;
+  }
+
+  // 4) connect
+  Serial.println("connecting to Blynk ...");
+  Blynk.begin(auth, wifi, ssid, pass);
+}
+
+void loop() {
+  Blynk.run();
+}
+
+// ---- helpers ----
 void espModuleInit() {
   unsigned long t0 = millis();
   String buf;
   while (millis() - t0 < 5000) {
     while (EspSerial.available() && buf.length() < 512) {
       buf += (char)EspSerial.read();
-      if (buf.indexOf("ready") >= 0) t0 = millis() - 5000;   // leave the loop
+      if (buf.indexOf("ready") >= 0) t0 = millis() - 5000;
     }
   }
   while (EspSerial.available()) EspSerial.read();
-  EspSerial.print("ATE0\r\n");     // echo off, otherwise the reply mixes in the command text
+  EspSerial.print("ATE0\r\n");
   delay(300);
   while (EspSerial.available()) EspSerial.read();
 }
 
-void setup()
-{
-  // Debug console
-  Serial.begin(115200);
+String at(const char* cmd, unsigned long waitMs) {
+  while (EspSerial.available()) EspSerial.read();
+  EspSerial.print(cmd);
+  EspSerial.print("\r\n");
 
-  // Set ESP8266 baud rate
-  EspSerial.begin(ESP8266_BAUD);
-  delay(10);
-
-  espModuleInit();
-
-  Blynk.begin(auth, wifi, ssid, pass);
-  // You can also specify server:
-  //Blynk.begin(auth, wifi, ssid, pass, "blynk.cloud", 80);
-  //Blynk.begin(auth, wifi, ssid, pass, IPAddress(192,168,1,100), 8080);
-}
-
-void loop()
-{
-  Blynk.run();
-  // You can inject your own code or combine it with other sketches.
-  // Check other examples on how to communicate with Blynk. Remember
-  // to avoid delay() function!
+  unsigned long t0 = millis();
+  String r;
+  while (millis() - t0 < waitMs) {
+    while (EspSerial.available() && r.length() < 512) {
+      r += (char)EspSerial.read();
+    }
+    if (r.indexOf("OK") >= 0 || r.indexOf("ERROR") >= 0) break;
+  }
+  return r;
 }
