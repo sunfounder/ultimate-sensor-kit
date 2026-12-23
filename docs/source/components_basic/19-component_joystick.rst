@@ -31,7 +31,7 @@
 
 Arduinoボードには10ビットのADCチャネルが6つあります。Arduinoの基準電圧（5V）が1024セグメントに分かれます。ジョイスティックがx軸に沿って動くと、ADCの値は0から1023まで上がり、値512が中央になります。以下の画像は、ジョイスティックの位置に基づいたADCのおおよその値を示しています。
 
-.. image:: img/19_joystick_xy.png
+.. image:: img/19_joystick_xy.jpg
     :width: 400
     :align: center
 

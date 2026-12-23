@@ -17,7 +17,7 @@
 Arduino UNO R4 Minima ボード
 ================================
 
-.. image:: img/36_uno_r4.webp
+.. image:: img/36_uno_r4.png
     :width: 600
     :align: center
 
