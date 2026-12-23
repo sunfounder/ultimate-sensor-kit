@@ -52,11 +52,23 @@ Bluetoothで始めよう
 
 * **Bluetoothデバイスの名前を問い合わせる:** ``AT+NAME`` 
 
-  .. image:: img/00-bluetooth_serial_2.gif
+  .. only:: not latex
+
+     .. image:: img/00-bluetooth_serial_2.gif
+
+  .. only:: latex
+
+     .. image:: img/00-bluetooth_serial_2.png
 
 * **Bluetoothデバイスの名前を設定する:** ``AT+NAME`` （新しい名前に続く）。 ``+OK`` は、設定が成功したことを意味します。再度 ``AT+NAME`` を送信して確認できます。
 
-  .. image:: img/00-bluetooth_serial_3.gif
+  .. only:: not latex
+
+     .. image:: img/00-bluetooth_serial_3.gif
+
+  .. only:: latex
+
+     .. image:: img/00-bluetooth_serial_3.png
 
 .. note::
    一貫した学習体験を確保するために、Bluetoothモジュールのデフォルトのボーレートを変更しないで、 **そのデフォルト値である4（すなわち9600ボーレート）のままにしておくことが推奨されます** 。関連するコースでは、9600のボーレートでBluetoothと通信します。

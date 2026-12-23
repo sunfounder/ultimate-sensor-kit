@@ -54,7 +54,7 @@ Wi-Fi 経由で ThingSpeak クラウドに送ります。
 ThingSpeak 内で MATLAB® のコードが動くため、入ってくるデータをオンラインで分析・処
 理することもできます。解析が必要な IoT システムの試作や実証によく使われます。
 
-.. image:: https://thingspeak.com/assets/Signup_TSP_ML_image-3d581d644f5eb1ff9f4999fc55ad04e2530ee7f54be98323d7bb453032353750.svg
+.. image:: /img/thingspeak_signup.png
    :width: 80%
 
 .. raw:: html
