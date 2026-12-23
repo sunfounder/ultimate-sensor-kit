@@ -53,11 +53,23 @@ The following are some examples of using AT commands to configure Bluetooth modu
 
 * **Query the name of a Bluetooth device:** ``AT+NAME`` 
 
-  .. image:: img/00-bluetooth_serial_2.gif
+  .. only:: not latex
+
+     .. image:: img/00-bluetooth_serial_2.gif
+
+  .. only:: latex
+
+     .. image:: img/00-bluetooth_serial_2.png
 
 * **Set Bluetooth device name:** ``AT+NAME`` (following by the new name). ``+OK`` means the setting was successful. You can send ``AT+NAME`` again to verify.
 
-  .. image:: img/00-bluetooth_serial_3.gif 
+  .. only:: not latex
+
+     .. image:: img/00-bluetooth_serial_3.gif
+
+  .. only:: latex
+
+     .. image:: img/00-bluetooth_serial_3.png
 
 .. note::
    To ensure consistency in the learning experience, it is recommended not to modify the default baud rate of the Bluetooth module and **keep it at its default value of 4 (i.e. 9600 baud rate)**. In relevant courses, we communicate with Bluetooth using a baud rate of 9600.
