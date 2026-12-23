@@ -36,7 +36,7 @@ Joystick operates based on the resistance change of two potentiometers (usually 
 
 The default ``analogRead()`` resolution for Arduino Uno boards is 10 bits, which means the Arduino’s reference voltage (5 volts) is divided into 1024 segments. When the joystick moves along the x-axis, the ADC value rises from 0 to 1023, with the value 512 in the middle. The image below displays the ADC approximate value based on the joystick position.
 
-.. image:: img/19_joystick_xy.png
+.. image:: img/19_joystick_xy.jpg
     :width: 400
     :align: center
 
