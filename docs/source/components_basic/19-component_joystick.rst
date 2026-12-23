@@ -31,7 +31,7 @@ Ein Joystick funktioniert auf Basis der Widerstandsänderung zweier Potentiomete
 
 Arduino-Boards verfügen über sechs 10-Bit-ADC-Kanäle, was bedeutet, dass die Referenzspannung (5 Volt) des Arduino in 1024 Segmente unterteilt ist. Bewegt sich der Joystick entlang der X-Achse, steigt der ADC-Wert von 0 auf 1023, wobei der Mittelwert bei 512 liegt. Das untenstehende Bild zeigt den ungefähren ADC-Wert in Abhängigkeit von der Position des Joysticks.
 
-.. image:: img/19_joystick_xy.png
+.. image:: img/19_joystick_xy.jpg
     :width: 400
     :align: center
 
