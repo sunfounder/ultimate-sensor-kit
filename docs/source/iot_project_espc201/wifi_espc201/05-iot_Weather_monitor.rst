@@ -56,7 +56,7 @@ als Diagramm. Weil darin MATLAB®-Code läuft, können Sie die eintreffenden Dat
 online analysieren. ThingSpeak wird oft für Prototypen und Machbarkeitsstudien genutzt,
 die Auswertung brauchen.
 
-.. image:: https://thingspeak.com/assets/Signup_TSP_ML_image-3d581d644f5eb1ff9f4999fc55ad04e2530ee7f54be98323d7bb453032353750.svg
+.. image:: /img/thingspeak_signup.png
    :width: 80%
 
 .. raw:: html

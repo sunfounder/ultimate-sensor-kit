@@ -53,11 +53,23 @@ Im Folgenden finden Sie einige Beispiele für die Verwendung von AT-Befehlen zur
 
 * **Bluetooth-Gerätenamen abfragen:** ``AT+NAME`` 
 
-  .. image:: img/00-bluetooth_serial_2.gif
+  .. only:: not latex
+
+     .. image:: img/00-bluetooth_serial_2.gif
+
+  .. only:: latex
+
+     .. image:: img/00-bluetooth_serial_2.png
 
 * **Bluetooth-Gerätenamen festlegen:** ``AT+NAME`` (gefolgt vom neuen Namen). ``+OK`` bedeutet, dass die Einstellung erfolgreich war. Sie können ``AT+NAME`` erneut senden, um dies zu überprüfen.
 
-  .. image:: img/00-bluetooth_serial_3.gif 
+  .. only:: not latex
+
+     .. image:: img/00-bluetooth_serial_3.gif
+
+  .. only:: latex
+
+     .. image:: img/00-bluetooth_serial_3.png
 
 .. note::
    Um ein konsistentes Lernerlebnis zu gewährleisten, wird empfohlen, die Standard-Baudrate des Bluetooth-Moduls nicht zu ändern und **sie auf ihrem Standardwert von 4 (d. h. 9600 Baud) zu belassen**. In relevanten Kursen kommunizieren wir mit einer Baudrate von 9600 über Bluetooth.
